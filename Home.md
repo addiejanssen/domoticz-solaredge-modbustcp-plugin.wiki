@@ -2,7 +2,7 @@
 
 As the name already suggests: this is a [Domoticz](https://domoticz.com) plugin to **read data** over the local network from a [SolarEdge](https://solaredge.com) inverter using the [Modbus protocol](https://modbus.org) protocol.
 
-When the plugin was created, it could only read data from the inverter itself. The current version also allows reading data of batteries and meters attached to the SolarEdge inverter.
+The plugin reads data of the inverter itself and (when applicable) meters and batteries attached to the SolarEdge inverter.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ Unpack the contents of the zip-file into a folder in the `plugins` folder of you
 Go to the folder where the plugin files were extracted to and install the dependencies:
 
 ```
-sudo pip3 install -r requirements.txt
+pip3 install -r requirements.txt .
 ```
 
 Then restart Domoticz.
@@ -28,16 +28,17 @@ Once the plugin is installed, a new hardware `Type` will be available: `SolarEdg
 
 To add the SolarEdge inverter, go to `Setup` -> `Hardware` and add the inverter:
 
--   Enter a `Name` for the inverter.
--   Select `SolarEdge ModbusTCP` from the `Type` dropdown list.
--   Enter the __IP address__ or the __DNS name__ of the inverter in the `Inverter IP Address` field.
--   Enter the __Modbus port number__ (needs to match the port as configured in the actual inverter; default port is: 502) of the inverter in the `Inverter Port Number` field.
--   Enter the __Modbus device address__ (most inverters use the default: 1) of the inverter in the `Inverter Modbus device address` field.
--   When this is the first time use of the plugin, select `Yes` in the `Add missing devices` to have the plugin create all the devices in Domoticz. After upgrading, you may select `No` to prevent the addition of devices that you deleted yourself.
--   Select an `Interval` (default: 5 seconds); this defines how often the plugin will collect the data from the inverter. Short intervals will result in more accurate values and graphs, but also result in more network traffic and a higher workload for both Domoticz and the inverter.
--   Domoticz stores data with a 5 minute interval. When the `Auto Avg/Max math` is `Enabled`, the plugin wil calculate an average or maximun value which will be stored by Domoticz. When this option is `Disabled` Domoticz will store the last value received from the plugin. For some devices this may not reflect what happened in the last 5 minutes and may look as a random value.
--   The `Log level` (default: `Normal`) defines the amount and details of information that will be stored in the Dmoticz log (`Setup` -> `Log`). `Verbose` is helpful showing the data that is retrieved from the inverter. `Verbose+` and `Verbose++` are intended for debugging purposes.
--   `Add` the inverter.
+- Enter a `Name` for the inverter. The name will be used when creating devices in Domoticz. Using a long name, may result in long device names.
+- Select `SolarEdge ModbusTCP` from the `Type` dropdown list.
+- Enter the __IP address__ or the __DNS name__ of the inverter in the `Inverter IP Address` field.
+- Enter the __Modbus port number__ (needs to match the port as configured in the actual inverter; default port is: 502) of the inverter in the `Inverter Port Number` field.
+- Enter the __Modbus device address__ (most inverters use the default: 1) of the inverter in the `Inverter Modbus device address` field.
+- Select which `Hardware components` to read from the inverter: `Inverter`, `Inverter+Meters`, `Inverter+Batteries` or `Inverter+Meters+Batteries`.
+- When this is the first time use of the plugin, select `Yes` in the `Add missing devices` to allow the plugin create all the devices in Domoticz. After upgrading, you may select `No` to prevent the addition of devices that you deleted yourself.
+- Select an `Interval` (default: 5 seconds); this defines how often the plugin will collect the data from the inverter. Short intervals will result in more accurate values and graphs, but also result in more network traffic and a higher workload for both Domoticz and the inverter.
+- Domoticz stores data with a 5 minute interval. When the `Auto Avg/Max math` is `Enabled`, the plugin wil calculate an average or maximun value which will be stored by Domoticz. When this option is `Disabled` Domoticz will store the last value received from the plugin. For some devices this may not reflect what happened in the last 5 minutes and may look as a random value.
+- The `Log level` (default: `Normal`) defines the amount and details of information that will be stored in the Dmoticz log (`Setup` -> `Log`). `Verbose` is helpful showing the data that is retrieved from the inverter. `Verbose+` and `Verbose++` are intended for debugging purposes.
+- `Add` the inverter.
 
 This should result in a lot of new devices in the `Setup` -> `Devices` menu.
 
