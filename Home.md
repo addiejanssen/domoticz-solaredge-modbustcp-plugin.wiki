@@ -17,7 +17,7 @@ Unpack the contents of the zip-file into a folder in the `plugins` folder of you
 Go to the folder where the plugin files were extracted to and install the dependencies:
 
 ```
-pip3 install -r requirements.txt .
+pip3 install -r requirements.txt -t .
 ```
 
 Then restart Domoticz.
