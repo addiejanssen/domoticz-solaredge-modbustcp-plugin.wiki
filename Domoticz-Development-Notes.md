@@ -1,6 +1,6 @@
 # Domoticz SolarEdge_ModbusTCP Development Notes
 
-This article documents specifics that apply to the latest (**not yet released!**) SolarEdge ModbusTCP-**DEV** (v3.0.0-dev.1) plugin.
+This article documents specifics that apply to the latest SolarEdge ModbusTCP-**DEV** (v3.0.0-dev.1) plugin.
 
 The DEV and non DEV plugin can live next to each other. From a Domoticz point of view, these are 2 different plugins and will not interfere with each other.
 
